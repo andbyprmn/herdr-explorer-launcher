@@ -65,6 +65,8 @@ html, body { margin: 0; background: #dfe5ec; }
   font-weight: 600; color: #1f2328; }
 .note { position: absolute; right: 10px; bottom: 5px; font-size: 11px; color: #7a828e; }
 .ptr { position: absolute; }
+.slot { position: absolute; width: 760px; height: 428px; }
+.cap.low { top: 624px; }
 </style>
 </head>
 <body>
@@ -137,12 +139,27 @@ function herdr() {
     '<div class="term"><span class="p">' + esc(prompt) + '</span><span class="tcaret"></span></div></div></div></div>';
 }
 
-var html = s.scene === "herdr" ? herdr() : (s.scene === "term" ? terminalWindow() : fileManager());
+// One still picture of the whole flow, 1200 x 675: the file manager, an arrow, Herdr.
+function preview() {
+  s.typed = "herdr";
+  s.newTab = true;
+  var root = document.getElementById("root");
+  root.style.width = "1200px";
+  root.style.height = "675px";
+  return '<div class="slot" style="left:20px;top:26px">' + fileManager() + '</div>' +
+    '<div class="slot" style="left:440px;top:246px">' + herdr() + '</div>' +
+    '<svg class="ptr" style="left:0;top:0" width="1200" height="675"><path d="M 764 96 C 900 96, 960 150, 960 238" ' +
+    'fill="none" stroke="#2f6fed" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M 946 232 L 960 256 L 974 232 Z" fill="#2f6fed"/></svg>';
+}
+
+var html = s.scene === "preview" ? preview() :
+  (s.scene === "herdr" ? herdr() : (s.scene === "term" ? terminalWindow() : fileManager()));
 if (s.ptr) {
   html += '<svg class="ptr" style="left:' + s.ptr[0] + 'px;top:' + s.ptr[1] + 'px" width="20" height="26" viewBox="0 0 20 26">' +
     '<path d="M2 2 L2 19 L7 15 L10 23 L13 22 L10 14 L17 14 Z" fill="#111" stroke="#fff" stroke-width="1.4"/></svg>';
 }
-html += '<div class="cap">' + esc(s.cap || "") + '</div><div class="note">Illustration</div>';
+html += '<div class="cap' + (s.scene === "preview" ? " low" : "") + '">' + esc(s.cap || "") + '</div><div class="note">Illustration</div>';
 document.getElementById("root").innerHTML = html;
 </script>
 </body>

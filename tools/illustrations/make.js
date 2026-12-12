@@ -1,6 +1,7 @@
 // Render the illustration frames with headless Chrome and assemble GIFs.
 // Setup: npm install gifenc pngjs (in this folder). Set CHROME to the browser path if needed.
-// Usage: node make.js <out-dir> [windows|linux|macos|terminal ...]
+// Usage: node make.js <out-dir> [windows|linux|macos|terminal|preview ...]
+// The GIFs go to <out-dir>; preview.png goes to the folder above it.
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -62,13 +63,15 @@ function shoot(state, file) {
   const url = "file:///" + here + "/anim.html#" + encodeURIComponent(JSON.stringify(state));
   execFileSync(CHROME, [
     "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-    "--force-device-scale-factor=1", "--window-size=900,700",
+    "--force-device-scale-factor=1", "--window-size=1300,800",
     "--user-data-dir=" + here + "/chrome-profile",
     "--screenshot=" + file, url,
   ], { stdio: "ignore", timeout: 90000 });
 }
 
-function crop(file) {
+function crop(file, w, h) {
+  const W = w || 760;
+  const H = h || 428;
   const png = PNG.sync.read(fs.readFileSync(file));
   if (png.width < W || png.height < H) throw new Error("screenshot too small: " + png.width + "x" + png.height);
   const out = new Uint8Array(W * H * 4);
@@ -107,6 +110,13 @@ async function main() {
     const target = path.join(outDir, name + ".gif");
     fs.writeFileSync(target, Buffer.from(gif.bytes()));
     console.log(name + ".gif  " + frames.length + " frames  " + fs.statSync(target).size + " bytes");
+  }
+
+  if (!only.length || only.includes("preview")) {
+    const target = path.join(outDir, "..", "preview.png");
+    shoot({ os: "windows", scene: "preview", cap: "Type herdr in the address bar. Herdr opens a new tab in that folder." }, target);
+    crop(target, 1200, 675);
+    console.log("preview.png  " + fs.statSync(target).size + " bytes");
   }
 }
 

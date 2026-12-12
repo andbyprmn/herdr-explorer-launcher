@@ -130,7 +130,11 @@ Not tested on any system: network folders. Starting from a closed Herdr window w
 
 ## Illustrations
 
-The GIFs in `docs/` are drawn, not recorded. `tools/illustrations/` holds the page and the script that generate them.
+The GIFs in `docs/` and `preview.png` are drawn, not recorded. `tools/illustrations/` holds the page and the script that generate them.
+
+## Recipe
+
+[RECIPE.md](RECIPE.md) describes how the launcher is built and what to check, in the format Herdr uses for shared work. This repository is a launcher that runs outside Herdr, not a mod that is copied into Herdr's `mods/` folder.
 
 ## License
 
