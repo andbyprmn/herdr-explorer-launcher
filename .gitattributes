@@ -1,4 +1,4 @@
-*.cmd text eol=crlf
+*.cmd -text
 *.sh text eol=lf
 *.applescript text eol=lf
 mods/explorer-launcher/unix/herdr-open text eol=lf
