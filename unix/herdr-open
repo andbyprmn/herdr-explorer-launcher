@@ -1,0 +1,96 @@
+#!/bin/sh
+# Open a folder as a new tab in the Herdr desktop app (Linux and macOS).
+#
+# Usage: herdr-open [folder-or-file] [extra tab.new arguments]
+#
+# With no folder it uses the current directory. A file opens its parent
+# folder. File managers call it with the folder they are showing.
+
+set -u
+
+fail() {
+    printf 'herdr-open: %s\n' "$1" >&2
+    if [ ! -t 2 ] && command -v notify-send >/dev/null 2>&1; then
+        notify-send "Open in Herdr" "$1"
+    fi
+    exit 1
+}
+
+find_app() {
+    if [ -n "${HERDR_APP_BIN:-}" ]; then
+        printf '%s\n' "$HERDR_APP_BIN"
+    elif command -v herdr-app >/dev/null 2>&1; then
+        command -v herdr-app
+    elif [ -x "$HOME/.local/bin/herdr-app" ]; then
+        printf '%s\n' "$HOME/.local/bin/herdr-app"
+    else
+        return 1
+    fi
+}
+
+target=""
+if [ $# -gt 0 ]; then
+    case $1 in
+        --*) ;;
+        *) target=$1; shift ;;
+    esac
+fi
+if [ -z "$target" ] && [ -n "${NAUTILUS_SCRIPT_SELECTED_FILE_PATHS:-}" ]; then
+    target=$(printf '%s\n' "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" | sed -n 1p)
+fi
+[ -n "$target" ] || target=$PWD
+[ -d "$target" ] || target=$(dirname -- "$target")
+dir=$(cd -- "$target" 2>/dev/null && pwd) || fail "Not a folder: $target"
+
+app=$(find_app) || fail "herdr-app not found. Install the Herdr app or set HERDR_APP_BIN."
+
+# On macOS the command is a link into the app bundle. Opening the bundle
+# starts the app, or brings its window forward when it is already running.
+bundle=""
+if [ "$(uname -s)" = "Darwin" ]; then
+    real=$app
+    if [ -L "$app" ]; then
+        real=$(readlink "$app")
+    fi
+    case $real in
+        *.app/Contents/MacOS/*) bundle=${real%/Contents/MacOS/*} ;;
+    esac
+fi
+
+new_tab() {
+    "$app" do tab.new --folder "$dir" "$@" >/dev/null 2>&1
+}
+
+start_app() {
+    if [ -n "$bundle" ]; then
+        open "$bundle" >/dev/null 2>&1
+    else
+        nohup "$app" >/dev/null 2>&1 &
+    fi
+}
+
+bring_forward() {
+    if [ -n "$bundle" ]; then
+        open "$bundle" >/dev/null 2>&1
+    fi
+    return 0
+}
+
+if new_tab "$@"; then
+    bring_forward
+    exit 0
+fi
+
+# The window is probably closed: start it, then retry for about 20 seconds.
+start_app
+tries=0
+while [ "$tries" -lt 10 ]; do
+    sleep 2
+    if new_tab "$@"; then
+        bring_forward
+        exit 0
+    fi
+    tries=$((tries + 1))
+done
+
+fail "Herdr did not open a tab for $dir"

@@ -1,0 +1,6 @@
+*.exe
+*.pdb
+node_modules/
+tools/illustrations/frames/
+tools/illustrations/chrome-profile/
+tools/illustrations/package*.json
