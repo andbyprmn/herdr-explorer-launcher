@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Explorer launcher",
+  "overlay": { "kind": "dialog", "width": 520 },
+  "palette": [
+    {
+      "title": "Explorer launcher",
+      "command": "mod.open",
+      "args": { "name": "explorer-launcher" },
+      "words": "file explorer finder files folder address bar open in herdr install"
+    }
+  ]
+}

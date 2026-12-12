@@ -1,6 +1,8 @@
 *.exe
 *.pdb
 node_modules/
+mods/*/jsconfig.json
+mods/*/*.d.ts
 tools/illustrations/frames/
 tools/illustrations/chrome-profile/
 tools/illustrations/package*.json

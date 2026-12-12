@@ -1,7 +1,7 @@
 // Render the illustration frames with headless Chrome and assemble GIFs.
 // Setup: npm install gifenc pngjs (in this folder). Set CHROME to the browser path if needed.
-// Usage: node make.js <out-dir> [windows|linux|macos|terminal|preview ...]
-// The GIFs go to <out-dir>; preview.png goes to the folder above it.
+// Usage: node make.js <out-dir> [windows|cmd|linux|macos|terminal|preview ...]
+// The GIFs and overview.png go to <out-dir>.
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -37,6 +37,11 @@ const SHOWS = {
     ...typing({ os: "windows", scene: "fm", cap: "Type herdr and press Enter" }, "herdr", 150, 900),
     { os: "windows", scene: "fm", typed: "herdr", flash: true, cap: "Type herdr and press Enter", delay: 350 },
     ...ending("windows"),
+  ],
+  cmd: [
+    { os: "cmd", scene: "term", typed: "", cap: "Already in a Command Prompt in your project folder", delay: 1300 },
+    ...typing({ os: "cmd", scene: "term", cap: "Type start herdr and press Enter" }, "start herdr", 120, 900),
+    ...ending("cmd"),
   ],
   linux: [
     { os: "linux", scene: "fm", ptr: [420, 176], cap: "Open a folder in Files or Dolphin", delay: 1100 },
@@ -113,10 +118,10 @@ async function main() {
   }
 
   if (!only.length || only.includes("preview")) {
-    const target = path.join(outDir, "..", "preview.png");
+    const target = path.join(outDir, "overview.png");
     shoot({ os: "windows", scene: "preview", cap: "Type herdr in the address bar. Herdr opens a new tab in that folder." }, target);
     crop(target, 1200, 675);
-    console.log("preview.png  " + fs.statSync(target).size + " bytes");
+    console.log("overview.png  " + fs.statSync(target).size + " bytes");
   }
 }
 

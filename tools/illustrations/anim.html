@@ -87,7 +87,11 @@ var OS = {
              other: "~/projects/web", otherPrompt: "~/projects/web % " },
   terminal:{ fm: "Terminal", crumb: "",
              path: "~/projects/api", prompt: "~/projects/api $ ",
-             other: "~/projects/web", otherPrompt: "~/projects/web $ " }
+             other: "~/projects/web", otherPrompt: "~/projects/web $ " },
+  cmd:     { fm: "Command Prompt", crumb: "",
+             path: "D:\\projects\\api", prompt: "PS D:\\projects\\api> ",
+             other: "D:\\projects\\web", otherPrompt: "PS D:\\projects\\web> ",
+             termTitle: "Command Prompt", termPrompt: "D:\\projects\\api>" }
 };
 var o = OS[s.os] || OS.windows;
 
@@ -125,8 +129,8 @@ function fileManager() {
 
 function terminalWindow() {
   var typed = typeof s.typed === "string" ? s.typed : "";
-  return '<div class="win dark"><div class="title">' + dots() + '<span class="name">Terminal</span></div>' +
-    '<div class="term"><span class="p">' + esc(o.prompt) + '</span>' + esc(typed) + '<span class="tcaret"></span></div></div>';
+  return '<div class="win dark"><div class="title">' + dots() + '<span class="name">' + esc(o.termTitle || "Terminal") + '</span></div>' +
+    '<div class="term"><span class="p">' + esc(o.termPrompt || o.prompt) + '</span>' + esc(typed) + '<span class="tcaret"></span></div></div>';
 }
 
 function herdr() {
