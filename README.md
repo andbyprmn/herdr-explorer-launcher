@@ -38,6 +38,8 @@ Use: open a folder in File Explorer, click the address bar, type `herdr`, press 
 
 If the folder you are in contains a subfolder named `herdr`, Explorer opens that subfolder instead of running the launcher. Type `herdr.exe` there.
 
+From a Command Prompt that is already in the folder, type `start herdr`. It uses the same `App Paths` entry as the address bar, so it works without changing `PATH`. Plain `herdr` works only when `%USERPROFILE%\.local\bin` is on your `PATH`; the installer does not add it.
+
 Uninstall:
 
 ```cmd
@@ -122,7 +124,7 @@ Set `HERDR_APP_BIN` to the full path of `herdr-app` if it is not on `PATH` or in
 
 ## What was tested
 
-- Windows 11 with herdr-app 0.1.21 and herdr-core 0.1.23: typing `herdr` in the address bar, a folder with spaces in its path, a drive root, both install scripts, and starting from a closed Herdr window.
+- Windows 11 with herdr-app 0.1.21 and herdr-core 0.1.23: typing `herdr` in the address bar, a folder with spaces in its path, a drive root, both install scripts, starting from a closed Herdr window, and `start herdr` from Command Prompt with and without `.local\bin` on `PATH`.
 - Linux: `herdr-open`, `linux/install.sh` and `linux/uninstall.sh` under `dash` on Ubuntu 24.04, with a stand-in for `herdr-app`. This covers folder handling, argument passing, the retry when Herdr is closed, and the files the installer writes. The menu entries have not been clicked in a real Nautilus or Dolphin, and the real Linux build of Herdr was not involved.
 - macOS: nothing has been run on a Mac. Only the shell syntax of the scripts was checked.
 

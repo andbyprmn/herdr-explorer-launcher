@@ -10,7 +10,7 @@ This is a launcher that runs outside Herdr. It adds nothing inside the Herdr win
 
 Nothing new in the Herdr window. What changes is in the file manager:
 
-- **Windows.** No new control. The existing File Explorer address bar accepts the word `herdr`.
+- **Windows.** No new control. The existing File Explorer address bar accepts the word `herdr`. In a Command Prompt, `start herdr` does the same for the current folder.
 - **Linux, Files (Nautilus).** A new entry **Open in Herdr** in the right-click menu under **Scripts**.
 - **Linux, Dolphin.** A new entry **Open in Herdr** in the right-click menu of a folder, with the `herdr-app` icon.
 - **macOS.** An app named **Open in Herdr** in `~/Applications`. The person holds Command and drags it onto the Finder toolbar once; after that it is a toolbar button. It also runs from Spotlight.
@@ -66,6 +66,7 @@ It does not call `hc`, does not use the network, and does not read or write anyt
 - Windows: typing `herdr` twice in the same folder gives two tabs.
 - Windows: with the Herdr window closed, typing `herdr` starts Herdr and opens exactly one new tab.
 - Windows: no console window flashes, and the browser does not open.
+- Windows: `start herdr` in a Command Prompt opens one new tab in the current folder, also when `%USERPROFILE%\.local\bin` is not on `PATH`.
 - Linux and macOS: `herdr-open` in a folder runs `herdr-app do tab.new --folder` with that folder; `herdr-open path/to/file` uses the file's folder; extra arguments arrive unchanged.
 - Linux and macOS: with `herdr-app` missing, `herdr-open` exits with status 1 and prints the reason.
 - Each uninstall script leaves none of the files or registry values its installer wrote.
